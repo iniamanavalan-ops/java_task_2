@@ -1,0 +1,300 @@
+
+#1 Employee Class
+
+
+class Employee {
+    String name;
+    int id;
+    double salary;
+
+    Employee(String name, int id, double salary) {
+        this.name = name;
+        this.id = id;
+        this.salary = salary;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("ID: " + id);
+        System.out.println("Salary: " + salary);
+    }
+
+    public static void main(String[] args) {
+        Employee e1 = new Employee("Alice", 101, 50000);
+        Employee e2 = new Employee("Bob", 102, 60000);
+
+        e1.display();
+        System.out.println();
+        e2.display();
+    }
+}
+
+
+
+
+
+
+
+#2  Student Class with Default Values
+
+class Student {
+    String name;
+    int age;
+    int rollNumber;
+
+    Student() {
+        name = "Unknown";
+        age = 18;
+        rollNumber = 0;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Roll Number: " + rollNumber);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student();
+
+        s.display();
+    }
+}
+
+
+
+
+
+
+ #3 Time Class 
+
+class Time {
+    int hours;
+    int minutes;
+
+
+    Time(int hours, int minutes) {
+        this.hours = hours;
+        this.minutes = minutes;
+    }
+
+    void displayTime() {
+        System.out.printf("%02d:%02d\n", hours, minutes);
+    }
+
+    public static void main(String[] args) {
+        Time t1 = new Time(10, 30);
+        Time t2 = new Time(5, 45);
+
+        t1.displayTime();
+        t2.displayTime();
+    }
+}
+
+
+
+
+
+
+
+#4 Bank Account
+
+class BankAccount {
+    int accountNumber;
+    String accountHolderName;
+    double balance;
+
+    BankAccount(int accountNumber, String accountHolderName, double balance) {
+        this.accountNumber = accountNumber;
+        this.accountHolderName = accountHolderName;
+        this.balance = balance;
+    }
+
+
+    BankAccount(int accountNumber, String accountHolderName) {
+        this.accountNumber = accountNumber;
+        this.accountHolderName = accountHolderName;
+        this.balance = 0;
+    }
+
+    void display() {
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Holder Name: " + accountHolderName);
+        System.out.println("Balance: " + balance);
+    }
+
+    public static void main(String[] args) { 
+        BankAccount b1 = new BankAccount(1001, "John", 5000);
+        BankAccount b2 = new BankAccount(1002, "David");
+
+        b1.display();
+        System.out.println();
+        b2.display();
+    }
+}
+
+
+
+
+#5 calculator class
+
+class Calculator {
+    double num1, num2;
+
+    Calculator() {
+        num1 = 0;
+        num2 = 0;
+    }
+
+    Calculator(double num1, double num2) {
+        this.num1 = num1;
+        this.num2 = num2;
+    }
+
+    void setValues(double num1, double num2) {
+        this.num1 = num1;
+        this.num2 = num2;
+    }
+
+    double add() { return num1 + num2; }
+    double subtract() { return num1 - num2; }
+    double multiply() { return num1 * num2; }
+    double divide() { return (num2 != 0) ? num1 / num2 : Double.NaN; }
+
+    public static void main(String[] args) {
+        Calculator calc = new Calculator(10, 5);
+        System.out.println("Addition: " + calc.add());
+        System.out.println("Subtraction: " + calc.subtract());
+        System.out.println("Multiplication: " + calc.multiply());
+        System.out.println("Division: " + calc.divide());
+    }
+}
+
+
+
+#6 date class
+
+
+
+class Date {
+    int day;
+    int month;
+    int year;
+
+    Date(int day, int month, int year) {
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    void displayDate() {
+        System.out.printf("%02d/%02d/%04d\n", day, month, year);
+    }
+
+    public static void main(String[] args) {
+        Date d1 = new Date(15, 8, 2024);
+        Date d2 = new Date(1, 1, 2025);
+        d1.displayDate();
+        d2.displayDate();
+    }
+}
+
+
+
+
+
+#7Person Class with Address
+
+class Address {
+    String street;
+    String city;
+    String zipcode;
+
+    Address(String street, String city, String zipcode) {
+        this.street = street;
+        this.city = city;
+        this.zipcode = zipcode;
+    }
+
+    void displayAddress() {
+        System.out.println(street + ", " + city + " - " + zipcode);
+    }
+}
+
+class Person {
+    String name;
+    int age;
+    Address address; // composition: Person HAS-A Address
+
+    Person(String name, int age, Address address) {
+        this.name = name;
+        this.age = age;
+        this.address = address;
+    }
+
+    void displayPerson() {
+        System.out.print(name + ", Age " + age + ", Address: ");
+        address.displayAddress();
+    }
+
+    public static void main(String[] args) {
+        Address addr = new Address("123 Main St", "New York", "10001");
+        Person p = new Person("Emma", 28, addr);
+        p.displayPerson();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+#8 Car Class with Optional Parameters
+
+class Car {
+    String make;
+    String model;
+    int year;
+    String color;
+
+    Car(String make, String model, int year, String color) {
+        this.make = make;
+        this.model = model;
+        this.year = year;
+        this.color = color;
+    }
+
+
+    Car(String make, String model, int year) {
+        this(make, model, year, "White"); 
+    }
+
+    void display() {
+        System.out.println(year + " " + make + " " + model + " (" + color + ")");
+    }
+
+    public static void main(String[] args) {
+        Car car1 = new Car("Toyota", "Camry", 2022);        
+        Car car2 = new Car("Honda", "Civic", 2023, "Red");  
+        car1.display();
+        car2.display();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
